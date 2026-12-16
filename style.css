@@ -42,7 +42,7 @@ main {
     padding: 0;
 }
 
-.todo-item {
+#todo-list .todo-item {
     background-color: #f9f9f9;
     border: 1px solid #ddd;
     padding: 10px;
@@ -50,11 +50,11 @@ main {
     border-radius: 5px;
 }
 
-.todo-item p {
+#todo-list .todo-item p {
     margin: 0;
 }
 
-.todo-item.finished p {
+#todo-list .todo-item.finished p {
     text-decoration: line-through;
     color: gray;
 }
