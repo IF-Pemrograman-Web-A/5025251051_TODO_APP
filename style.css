@@ -1,10 +1,38 @@
-/* style.css - Todo List sederhana */
+:root {
+    --bg: #f0f0f0;
+    --card: white;
+    --item-bg: #f9f9f9;
+    --border: #ccc;
+    --item-border: #ddd;
+    --text: #222;
+    --heading: #333;
+    --muted: gray;
+    --footer: #64748b;
+}
+
+body.dark {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --item-bg: #2a2a2a;
+    --border: #444;
+    --item-border: #3a3a3a;
+    --text: #eee;
+    --heading: #f5f5f5;
+    --muted: #999;
+    --footer: #94a3b8;
+}
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f0f0f0;
+    background-color: var(--bg);
+    color: var(--text);
     margin: 0;
     padding: 0;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.hidden {
+    display: none !important;
 }
 
 header {
@@ -19,22 +47,60 @@ header h1 {
 }
 
 header p {
-    margin: 5px 0 0 0;
+    margin: 5px 0 10px 0;
     font-size: 14px;
 }
 
-main {
-    width: 80%;
-    max-width: 600px;
-    margin: 20px auto;
+#theme-toggle {
     background-color: white;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
+    color: #333;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
 }
 
-.todo-section h2 {
-    color: #333;
+main {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: var(--card);
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.todo-section {
+    flex: 2;
+}
+
+aside.form-section {
+    flex: 1;
+    background-color: var(--item-bg);
+    border: 1px solid var(--item-border);
+    border-radius: 8px;
+    padding: 0 15px 15px;
+}
+
+@media (max-width: 700px) {
+    main {
+        flex-direction: column;
+    }
+    .todo-section,
+    aside.form-section {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.todo-section h2,
+.form-section h2 {
+    color: var(--heading);
 }
 
 #todo-list {
@@ -43,21 +109,45 @@ main {
 }
 
 #todo-list .todo-item {
-    background-color: #f9f9f9;
-    border: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--item-bg);
+    border: 1px solid var(--item-border);
     padding: 10px;
     margin-bottom: 10px;
     border-radius: 5px;
 }
 
+.todo-content {
+    flex: 1;
+}
+
 #todo-list .todo-item p {
     margin: 0;
+    font-weight: bold;
+}
+
+#todo-list .todo-item small {
+    color: var(--muted);
 }
 
 #todo-list .todo-item.finished p {
     text-decoration: line-through;
     color: gray;
 }
+
+.todo-actions button {
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.btn-edit { background-color: #2196F3; }
+.btn-delete { background-color: #e53935; }
 
 #todo-form {
     margin-top: 20px;
@@ -77,8 +167,10 @@ main {
     width: 100%;
     padding: 8px;
     box-sizing: border-box;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
     border-radius: 4px;
+    background-color: var(--card);
+    color: var(--text);
 }
 
 #todo-form button {
@@ -93,9 +185,15 @@ main {
 #todo-form button:hover {
     background-color: #45a049;
 }
+
+#cancel-btn {
+    background-color: #888 !important;
+}
+
 footer {
     text-align: center;
     margin-top: 35px;
+    padding-bottom: 20px;
     font-size: 12px;
-    color: #64748b;
+    color: var(--footer);
 }
